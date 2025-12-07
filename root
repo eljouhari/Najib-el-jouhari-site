@@ -1,0 +1,138 @@
+najib-site/
+pages/
+index.js
+_app.js
+public/
+portrait.jpg (tu peux laisser vide, j’expliquerai)
+styles/
+globals.css
+components/
+Header.jsx
+BookCard.jsx
+package.json
+tailwind.config.js
+postcss.config.js
+next.config.js
+{
+"name": "najib-el-jouhari-site",
+"version": "1.0.0",
+"private": true,
+"scripts": {
+"dev": "next dev",
+"build": "next build",
+"start": "next start"
+},
+"dependencies": {
+"next": "14.0.0",
+"react": "18.2.0",
+"react-dom": "18.2.0"
+},
+"devDependencies": {
+"autoprefixer": "^10.4.0",
+"postcss": "^8.4.0",
+"tailwindcss": "^3.3.0"
+}
+}
+const nextConfig = {
+reactStrictMode: true
+};
+
+module.exports = nextConfig;
+module.exports = {
+plugins: {
+tailwindcss: {},
+autoprefixer: {},
+},
+};
+module.exports = {
+content: [
+"./pages/**/*.{js,jsx}",
+"./components/**/*.{js,jsx}"
+],
+theme: {
+extend: {},
+},
+plugins: [],
+};
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+font-family: 'Inter', sans-serif;
+background: #f9f6f3;
+color: #2f2c2a;
+line-height: 1.7;
+}
+import '../styles/globals.css';
+
+export default function MyApp({ Component, pageProps }) {
+return <Component {...pageProps} />;
+}
+export default function Header() {
+return (
+<header className="py-10 text-center">
+<h1 className="text-4xl font-serif text-gray-900">Najib El Jouhari</h1>
+<p className="text-gray-600 mt-2">
+Auteur — Une voix littéraire, élégante et engagée
+</p>
+</header>
+);
+}
+export default function BookCard({ title, subtitle, description }) {
+return (
+<div className="p-6 bg-white shadow-md rounded-lg mb-6">
+<h3 className="text-2xl font-semibold font-serif text-gray-800">{title}</h3>
+{subtitle && <p className="text-gray-500 mb-2">{subtitle}</p>}
+<p className="text-gray-700">{description}</p>
+</div>
+);
+}
+import Header from "../components/Header";
+import BookCard from "../components/BookCard";
+
+export default function Home() {
+return (
+<main className="max-w-3xl mx-auto px-6">
+<Header />
+
+{/* Biographie */}
+<section className="mt-10">
+<h2 className="text-3xl font-serif mb-4">Biographie</h2>
+<p className="text-gray-700">
+Najib El Jouhari est un auteur qui écrit avec une profonde sensibilité
+humaine. Son regard embrasse les chemins migratoires, les métiers
+silencieux, les existences discrètes qui forment la colonne vertébrale
+de nos sociétés. Sa plume élégante, attentive et engagée cherche à
+révéler ce que le monde laisse souvent dans l’ombre.
+</p>
+</section>
+
+{/* Livres */}
+<section className="mt-10">
+<h2 className="text-3xl font-serif mb-4">Ouvrages</h2>
+
+<BookCard
+title="Sans Voix"
+subtitle="Chronique de la migration en Europe"
+description="Un récit puissant qui capte la tension, la dignité et la fragilité des chemins migratoires. Une plongée humaine et lumineuse au cœur de l’exil."
+/>
+
+<BookCard
+title="Entre le Marteau et l’Enclume"
+subtitle="Portraits des assistantes maternelles"
+description="Une exploration sensible du monde des assistants maternels : un métier essentiel, souvent invisible, décrit avec finesse et humanité."
+/>
+</section>
+
+{/* Contact */}
+<section className="mt-10 mb-20">
+<h2 className="text-3xl font-serif mb-4">Contact</h2>
+<p className="text-gray-700">
+Pour toute demande professionnelle, vous pouvez écrire à :<br />
+<strong>contact@najibeljouhari.com</strong>
+</p>
+</section>
+</main>
+);
+}
